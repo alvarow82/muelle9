@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Muelle 9 — Shooter 3D</title><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"><span></span><span></span><span></span><span></span></div>
+    <div id="aimdot"></div>
+    <div id="hitmarker"></div>
+    <div id="damage-vignette"></div>
+    <div id="dmgdir"></div>
+    <div id="scope"><span class="sh"></span><span class="sv"></span></div>
+
+    <div id="topbar">
+      <div class="team-score t-a"><span class="lbl">AZUL</span><span id="scoreA">0</span></div>
+      <div id="timer">08:00</div>
+      <div class="team-score t-b"><span id="scoreB">0</span><span class="lbl">ROJO</span></div>
+    </div>
+
+    <canvas id="radar" width="160" height="160"></canvas>
+
+    <div id="killfeed"></div>
+
+    <div id="bottomleft">
+      <div id="hpwrap">
+        <div id="bars">
+          <div id="shieldbar"><div id="shieldfill"></div></div>
+          <div id="hpbar"><div id="hpfill"></div></div>
+        </div>
+        <div id="hpnum">100</div>
+      </div>
+      <div id="charname">Soldado</div>
+    </div>
+
+    <div id="bottomright">
+      <div id="weaponname">—</div>
+      <div id="ammo"><span id="mag">0</span><span class="sep">/</span><span id="reserve">0</span></div>
+    </div>
+
+    <div id="ability">
+      <div id="abilityname">Habilidad</div>
+      <div id="abilitybar"><div id="abilityfill"></div></div>
+    </div>
+
+    <div id="centermsg"></div>
+    <div id="chestprompt">Pulsa <b>E</b> para abrir el cofre</div>
+  </div>
+
+  <!-- Scoreboard (Tab) -->
+  <div id="scoreboard" class="hidden">
+    <h2>MARCADOR</h2>
+    <div class="sb-cols">
+      <div class="sb-team sb-a"><h3>AZUL <span id="sbScoreA">0</span></h3><table id="sbTableA"></table></div>
+      <div class="sb-team sb-b"><h3>ROJO <span id="sbScoreB">0</span></h3><table id="sbTableB"></table></div>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <div id="menu">
+    <div class="menu-inner">
+      <h1>MUELLE&nbsp;9</h1>
+      <p class="tagline">Shooter 3D en primera persona · estilo CS <span style="opacity:.5;font-size:.82em;letter-spacing:.5px">· v1.1 (bots 0 ✓ · 1v1 ✓)</span></p>
+
+      <div class="section">
+        <h2>Personaje</h2>
+        <div id="charList" class="cards"></div>
+      </div>
+
+      <div class="columns">
+        <div class="section">
+          <h2>Arma inicial</h2>
+          <div id="weapList" class="chips"></div>
+        </div>
+        <div class="section">
+          <h2>Modo</h2>
+          <div id="modeList" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="section options">
+        <label>Bots <input type="range" id="optBots" min="0" max="9" value="5"><span id="optBotsV">5</span> <small style="opacity:.6">(0 = ninguno)</small></label>
+        <label>Dificultad
+          <select id="optDiff"><option value="0.6">Fácil</option><option value="0.85" selected>Normal</option><option value="1.1">Difícil</option></select>
+        </label>
+        <label>Gráficos
+          <select id="optQual"><option value="alto">Alto</option><option value="medio" selected>Medio</option><option value="bajo">Bajo (+ fps)</option></select>
+        </label>
+        <label>Sensibilidad <input type="range" id="optSens" min="1" max="20" value="7"><span id="optSensV">7</span></label>
+        <label class="check"><input type="checkbox" id="optFF"> Fuego amigo</label>
+      </div>
+
+      <div class="section online">
+        <h2>Jugar online · código de sala</h2>
+        <div id="onlineUnavailable" class="warn hidden">
+          El navegador de esta vista bloquea las conexiones entre jugadores (WebRTC).
+          Para jugar online con tu grupo, usa el <b>archivo descargable</b> que te paso en el chat
+          y ábrelo con doble clic. El modo con bots funciona aquí igual.
+        </div>
+        <div id="onlineBox">
+          <div class="online-row">
+            <button id="btnHost" class="ghost">Crear sala</button>
+            <span id="roomInfo"></span>
+          </div>
+          <div class="online-row">
+            <input id="joinCode" placeholder="código (p. ej. M9-AB12)" maxlength="12" autocomplete="off">
+            <button id="btnJoin" class="ghost">Unirse</button>
+          </div>
+          <div id="lobby" class="hidden">
+            <div id="lobbyList"></div>
+          </div>
+          <p class="note"><b>Cómo jugar con un amigo:</b> uno pulsa <b>Crear sala</b> y le pasa el código; el otro lo escribe y pulsa <b>Unirse</b>. Cuando salga el <b>✓</b>, quien creó la sala pulsa <b>JUGAR</b>. Hazlo con el <b>archivo descargable</b> (doble clic), no en esta vista previa. Conecta entre redes distintas mediante relay (TURN); si tu red bloquea WebRTC, probad en la misma red o con los datos del móvil.</p>
+        </div>
+      </div>
+
+      <button id="btnPlay" class="play">JUGAR</button>
+
+      <div class="help">
+        <b>Controles:</b> WASD mover · Ratón apuntar · Clic disparar · Botón derecho apuntar (mira)
+        · R recargar · 1-6 arma · <b>F pico</b> (golpea árboles, rocas, muros… para conseguir ▣ material)
+        · <b>E abrir cofre</b> (arma + vida + escudo + material) · G granada · Q habilidad · Espacio saltar · Ctrl agacharse · Shift silencio
+        · <b>V construir</b> (1 muro · 2 rampa · 3 suelo · clic coloca · clic derecho pica/edita)
+        · Tab marcador · Esc menú/pausa
+      </div>
+    </div>
+  </div>
+
+  <!-- End screen -->
+  <div id="endscreen" class="hidden">
+    <div class="menu-inner">
+      <h1 id="endTitle">FIN</h1>
+      <div id="endScores"></div>
+      <button id="btnAgain" class="play">Jugar otra vez</button>
+    </div>
+  </div>
+</div>
+
+<script src="./three.min.js"></script>
+<script src="./peerjs.min.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
