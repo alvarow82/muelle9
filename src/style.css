@@ -136,3 +136,33 @@ h1{font-size:54px;letter-spacing:6px;font-weight:900;background:linear-gradient(
 
 #endScores{margin:14px 0;font-size:16px;line-height:1.8}
 #endScores .win{color:var(--accent);font-weight:800;font-size:22px}
+
+/* ===================== MODO BOMBA (CS2) ===================== */
+#csbar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;
+  background:rgba(8,12,18,.72);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 16px;
+  font-weight:800;letter-spacing:.5px;font-size:15px;backdrop-filter:blur(4px);z-index:6}
+#csbar #csScore{color:#cfe0f2}
+#csbar #csTimer{min-width:66px;text-align:center;font-variant-numeric:tabular-nums;font-size:18px}
+#csbar #csPhase{color:#9fb3c8;font-size:12px;letter-spacing:1px}
+#csmoney{position:absolute;left:18px;bottom:96px;display:flex;flex-direction:column;gap:2px;z-index:6;
+  font-weight:800;text-shadow:0 1px 3px #000}
+#csmoney #csMoney{color:#58d68d;font-size:22px}
+#csmoney #csArmor{color:#7fb7ff;font-size:12px;opacity:.9}
+#csC4{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);color:#ffd166;font-weight:800;
+  font-size:14px;text-shadow:0 1px 4px #000;z-index:6;text-align:center;pointer-events:none}
+
+/* menú de compra */
+#buymenu{position:absolute;inset:0;background:rgba(4,7,11,.78);display:flex;align-items:center;justify-content:center;z-index:30}
+#buymenu .buy-inner{width:min(560px,92vw);background:#0d131b;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#buymenu .buy-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#buymenu .buy-head h2{margin:0;font-size:20px;letter-spacing:2px}
+#buymenu #buyMoney{color:#58d68d;font-weight:800;font-size:22px}
+#buyItems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.buyit{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#161f2b;color:#e7eef6;
+  border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:11px 13px;font-size:14px;font-weight:700;
+  cursor:pointer;text-align:left;transition:background .12s,border-color .12s}
+.buyit:hover{background:#1f2c3c;border-color:rgba(120,180,255,.5)}
+.buyit b{color:#58d68d;font-weight:800;font-size:13px}
+.buyit.no{opacity:.45;cursor:not-allowed}
+.buyit.no b{color:#ff6b6b}
+#buymenu .buy-foot{margin:12px 0 0;font-size:12px;color:#8da0b5;text-align:center}
