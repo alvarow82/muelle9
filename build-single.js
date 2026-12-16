@@ -18,9 +18,6 @@ html = html
   .replace('<script src="./peerjs.min.js"></script>', () => '<script>\n'+peer+'\n</script>')
   .replace('<script src="./game.js"></script>', () => '<script>\n'+game+'\n</script>');
 
-// el archivo que se reparte no debe llevar NADA de Claude: quita los metadatos claude:*
-html = html.replace(/[ \t]*<meta[^>]*name=["']claude:[^"']*["'][^>]*>\s*\n?/gi, '');
-
 const out = path.resolve(__dirname, 'dist');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'Muelle9.html'), html);
