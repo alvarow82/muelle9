@@ -49,7 +49,7 @@ const MODES = [
   { id:'team', name:'Por equipos', sub:'2 equipos · 40 bajas', teams:true,  killLimit:40, timeLimit:480 },
   { id:'solo', name:'Solo + bots', sub:'tú y bots por equipos', teams:true, killLimit:40, timeLimit:480 },
   { id:'ffa',  name:'Todos vs todos', sub:'cada uno a lo suyo · 25 bajas', teams:false, killLimit:25, timeLimit:360 },
-  { id:'1v1',  name:'1 vs 1', sub:'duelo · 12 bajas', teams:true, killLimit:12, timeLimit:300, oneVone:true },
+  { id:'1v1',  name:'1 vs 1', sub:'duelo con tu amigo · sin bots', teams:true, killLimit:12, timeLimit:300, oneVone:true },
 ];
 
 /* ---------------- Estado global ---------------- */
@@ -1642,7 +1642,7 @@ function startMatch(){
   const total = G.mode.id==='1v1'?1:G.botCount;
   const names=['Vega','Nox','Kilo','Zeta','Río','Lima','Bravo','Yuma','Tala','Duna','Faro','Nilo'];
   if(G.mode.id==='1v1'){
-    const b=spawnEntity({isBot:true,team:1,charId:pickChar(),weaponId:pickWeapon(),name:names[0]}); respawn(b);
+    // Duelo 1v1: SIN bots. El rival es tu amigo que entra en tu sala (online).
   } else if(teams){
     // reparte exacto: la mitad en tu equipo (0), el resto en el enemigo (1). 0 = ninguno
     const allies=Math.floor(total/2), enemies=total-allies;
@@ -1659,7 +1659,9 @@ function startMatch(){
   $('menu').classList.add('hidden'); $('endscreen').classList.add('hidden');
   $('hud').classList.remove('hidden');
   renderer.domElement.requestPointerLock && renderer.domElement.requestPointerLock();
-  centerMsg(G.mode.name, 1.6);
+  if(G.mode.id==='1v1' && (G.net.role!=='host' || G.net.conns.length===0))
+    centerMsg('1 vs 1 · crea una sala para que entre tu amigo (sin bots)', 3.2);
+  else centerMsg(G.mode.name, 1.6);
 }
 function pickChar(){ return CHARACTERS[Math.floor(Math.random()*CHARACTERS.length)].id; }
 function pickWeapon(){ const pool=['ak','m4','mp9','ump','famas','nova','awp','m249','scout']; return pool[Math.floor(Math.random()*pool.length)]; }
