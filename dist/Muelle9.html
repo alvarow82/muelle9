@@ -261,7 +261,7 @@ h1{font-size:54px;letter-spacing:6px;font-weight:900;background:linear-gradient(
     <div class="menu-inner">
       <h1>MUELLE&nbsp;9</h1>
       <p class="tagline">Shooter 3D en primera persona · estilo CS</p>
-      <p style="margin:4px 0 2px"><span style="display:inline-block;background:#2fbf71;color:#04210f;font-weight:800;font-size:13px;letter-spacing:.5px;padding:3px 10px;border-radius:999px">VERSIÓN 1.4 · MODO BOMBA + ECONOMÍA + SPRAY (estilo CS2)</span></p>
+      <p style="margin:4px 0 2px"><span style="display:inline-block;background:#2fbf71;color:#04210f;font-weight:800;font-size:13px;letter-spacing:.5px;padding:3px 10px;border-radius:999px">VERSIÓN 1.4.1 · BOMBA + ECONOMÍA + SPRAY · balance CS (precios y daño)</span></p>
 
       <div class="section">
         <h2>Personaje</h2>
@@ -379,24 +379,24 @@ const CHARACTERS = [
 
 // dmg por impacto, rpm, cargador, reserva, recarga(s), spread(grados), auto, pellets, alcance, zoom ADS, color viewmodel
 const WEAPONS = [
-  { id:'pistola', name:'Pistola',      slot:2, dmg:26, rpm:360,  mag:14, res:70,  reload:1.3, spread:1.2, auto:false, pellets:1, range:120, zoom:1.1, col:0x889099 },
-  { id:'magnum',  name:'Magnum .44',   slot:2, dmg:52, rpm:150,  mag:7,  res:35,  reload:2.0, spread:1.6, auto:false, pellets:1, range:120, zoom:1.1, col:0xb0b4bb },
-  { id:'mp9',     name:'MP-9',         slot:1, dmg:18, rpm:820,  mag:30, res:120, reload:1.9, spread:2.4, auto:true,  pellets:1, range:90,  zoom:1.0, col:0x6b7177 },
-  { id:'ump',     name:'UMP-45',       slot:1, dmg:24, rpm:650,  mag:25, res:100, reload:2.2, spread:2.0, auto:true,  pellets:1, range:95,  zoom:1.0, col:0x5f6b55 },
-  { id:'ak',      name:'AK-47',        slot:0, dmg:34, rpm:600,  mag:30, res:90,  reload:2.4, spread:1.8, auto:true,  pellets:1, range:150, zoom:1.15,col:0x6b4a2b },
-  { id:'m4',      name:'M4',           slot:0, dmg:30, rpm:666,  mag:30, res:90,  reload:2.3, spread:1.5, auto:true,  pellets:1, range:150, zoom:1.15,col:0x3a3f45 },
-  { id:'famas',   name:'FAMAS',        slot:0, dmg:27, rpm:700,  mag:25, res:90,  reload:2.3, spread:1.7, auto:true,  pellets:1, range:140, zoom:1.15,col:0x4a4036 },
-  { id:'awp',     name:'AWP',          slot:3, dmg:115,rpm:48,   mag:5,  res:25,  reload:3.2, spread:0.3, auto:false, pellets:1, range:300, zoom:3.2, col:0x23303b, bolt:true },
-  { id:'scout',   name:'Scout',        slot:3, dmg:75, rpm:70,   mag:10, res:40,  reload:2.6, spread:0.5, auto:false, pellets:1, range:260, zoom:2.4, col:0x2a3a30, bolt:true },
+  { id:'pistola', name:'Pistola',      slot:2, dmg:26, rpm:360,  mag:14, res:70,  reload:1.3, spread:0.7, auto:false, pellets:1, range:120, zoom:1.1, col:0x889099 },
+  { id:'magnum',  name:'Magnum .44',   slot:2, dmg:58, rpm:150,  mag:7,  res:35,  reload:2.0, spread:0.9, auto:false, pellets:1, range:130, zoom:1.1, col:0xb0b4bb },
+  { id:'mp9',     name:'MP-9',         slot:1, dmg:19, rpm:820,  mag:30, res:120, reload:1.9, spread:1.1, auto:true,  pellets:1, range:90,  zoom:1.0, col:0x6b7177 },
+  { id:'ump',     name:'UMP-45',       slot:1, dmg:25, rpm:650,  mag:25, res:100, reload:2.2, spread:1.0, auto:true,  pellets:1, range:95,  zoom:1.0, col:0x5f6b55 },
+  { id:'ak',      name:'AK-47',        slot:0, dmg:36, rpm:600,  mag:30, res:90,  reload:2.4, spread:0.55,auto:true,  pellets:1, range:150, zoom:1.15,col:0x6b4a2b },
+  { id:'m4',      name:'M4',           slot:0, dmg:31, rpm:666,  mag:30, res:90,  reload:2.3, spread:0.45,auto:true,  pellets:1, range:150, zoom:1.15,col:0x3a3f45 },
+  { id:'famas',   name:'FAMAS',        slot:0, dmg:28, rpm:700,  mag:25, res:90,  reload:2.3, spread:0.55,auto:true,  pellets:1, range:140, zoom:1.15,col:0x4a4036 },
+  { id:'awp',     name:'AWP',          slot:3, dmg:115,rpm:48,   mag:5,  res:25,  reload:3.2, spread:0.15,auto:false, pellets:1, range:300, zoom:3.2, col:0x23303b, bolt:true },
+  { id:'scout',   name:'Scout',        slot:3, dmg:75, rpm:70,   mag:10, res:40,  reload:2.6, spread:0.25,auto:false, pellets:1, range:260, zoom:2.4, col:0x2a3a30, bolt:true },
   { id:'nova',    name:'Escopeta Nova',slot:4, dmg:13, rpm:75,   mag:8,  res:40,  reload:3.0, spread:4.5, auto:false, pellets:9, range:40,  zoom:1.0, col:0x5a3f2b },
   { id:'xm',      name:'XM auto',      slot:4, dmg:10, rpm:220,  mag:7,  res:42,  reload:3.2, spread:5.0, auto:true,  pellets:7, range:38,  zoom:1.0, col:0x4a4a4a },
-  { id:'m249',    name:'Ametralladora M249', slot:5, dmg:32, rpm:720, mag:100, res:200, reload:5.0, spread:3.0, auto:true, pellets:1, range:150, zoom:1.1, col:0x3f4a3a },
+  { id:'m249',    name:'Ametralladora M249', slot:5, dmg:32, rpm:720, mag:100, res:200, reload:5.0, spread:1.6, auto:true, pellets:1, range:150, zoom:1.1, col:0x3f4a3a },
 ];
 const KNIFE = { id:'cuchillo', name:'Cuchillo / Pico', slot:6, dmg:55, range:2.2, rpm:120, melee:true };
 const GRENADE = { id:'granada', name:'Granada', slot:7, dmg:120, radius:6, throwable:true };
 
 /* Precios (compra estilo CS) y patrón de retroceso (spray) por arma */
-const WPRICE={ pistola:0, magnum:600, mp9:1250, ump:1200, ak:2700, m4:3100, famas:2250, awp:4750, scout:1700, nova:1050, xm:2000, m249:5200 };
+const WPRICE={ pistola:0, magnum:700, mp9:1250, ump:1200, ak:2700, m4:3000, famas:2050, awp:4750, scout:1700, nova:1050, xm:2000, m249:5200 };
 const WRECOIL={ // up: subida por disparo · side: deriva lateral · max: tope de subida (grados)
   pistola:{up:0.55,side:0.25,max:2.2}, magnum:{up:1.1,side:0.30,max:3.0},
   mp9:{up:0.42,side:0.50,max:3.4}, ump:{up:0.46,side:0.42,max:3.2},
@@ -2455,7 +2455,7 @@ init();
    Equipo 0 = ATACANTES (plantan la C4) · Equipo 1 = DEFENSA (desactivan)
    ============================================================ */
 const CS = {
-  active:false, phase:'idle', round:0, roundT:0, lastWin:null, msg:'',
+  active:false, phase:'idle', round:0, roundT:0, lastWin:null, msg:'', lossStreak:{0:0,1:0},
   sites:[ {name:'A', x:15, z:-15, r:4.8}, {name:'B', x:-15, z:15, r:4.8} ],
   c4:{planted:false,site:null,timer:0,pos:new T.Vector3(),defusing:false,defuser:null,exploded:false},
   marker:null, c4mesh:null, buyOpen:false,
@@ -2497,7 +2497,7 @@ function csBuildSites(){
 function csShowSites(on){ csBuildSites(); if(CS.marker) CS.marker.visible=on; if(!on && CS.c4mesh) CS.c4mesh.visible=false; }
 
 function csStart(){
-  CS.active=true; CS.round=0; CS.lastWin=null;
+  CS.active=true; CS.round=0; CS.lastWin=null; CS.lossStreak={0:0,1:0};
   G.scores.A=0; G.scores.B=0;
   csShowSites(true);
   for(const e of entities){ e.money=800; e.armor=0; e.helmet=false; e.diedThisRound=false; e.hasC4=false; e.defuseKit=false; e.grenades=0; }
@@ -2605,8 +2605,14 @@ function csEndRound(winTeam, text){
   CS.phase='ended'; CS.roundT=4.5; CS.lastWin=winTeam; CS.msg=text;
   if(winTeam===0) G.scores.A++; else G.scores.B++;
   for(const e of entities){ if(!e.alive) e.diedThisRound=true; }
-  for(const e of entities){ const won=(e.team===winTeam); e.money=Math.min(16000,(e.money||0)+(won?3250:1400)); }
-  if(winTeam===0 && CS.c4.planted) for(const e of entities){ if(e.team===0) e.money=Math.min(16000,e.money+300); }
+  // economía: ganar 3250; perder 1400 + bonus por racha de derrotas (hasta 3400, estilo CS)
+  const loser = winTeam===0?1:0;
+  CS.lossStreak[winTeam]=0;
+  CS.lossStreak[loser]=Math.min(5,(CS.lossStreak[loser]||0)+1);
+  const lossReward = 1400 + (CS.lossStreak[loser]-1)*500;   // 1400,1900,2400,2900,3400
+  for(const e of entities){ const won=(e.team===winTeam); e.money=Math.min(16000,(e.money||0)+(won?3250:lossReward)); }
+  // consolación: si plantaron la C4 pero la defensa ganó, el ataque cobra algo extra
+  if(CS.c4.planted && winTeam===1) for(const e of entities){ if(e.team===0) e.money=Math.min(16000,e.money+800); }
   centerMsg(text+'   —   '+G.scores.A+' : '+G.scores.B, 3.2);
 }
 function csOnKill(target, attacker){ if(target) target.diedThisRound=true; }
