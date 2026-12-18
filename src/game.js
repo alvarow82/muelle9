@@ -2288,7 +2288,7 @@ function csBotBuy(e){
   if(e.team===1 && m>=400){ e.defuseKit=true; m-=400; }
   e.money=m;
 }
-function csOpenBuy(){ if(!csCanBuy()) return; CS.buyOpen=true; const el=$('buymenu'); if(el) el.classList.remove('hidden'); csRenderBuy(); document.exitPointerLock&&document.exitPointerLock(); }
+function csOpenBuy(){ if(!csCanBuy()) return; CS.buyOpen=true; const el=$('buymenu'); if(el){ el.classList.remove('hidden'); el.onclick=(ev)=>{ if(ev.target===el) csCloseBuy(); }; } csRenderBuy(); document.exitPointerLock&&document.exitPointerLock(); }
 function csCloseBuy(){ CS.buyOpen=false; const el=$('buymenu'); if(el) el.classList.add('hidden'); if(G.running&&!G.paused&&!G.over){ const cv=renderer.domElement; cv.requestPointerLock&&cv.requestPointerLock(); } }
 function csToggleBuy(){ if(CS.buyOpen) csCloseBuy(); else csOpenBuy(); }
 function csRenderBuy(){

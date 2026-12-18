@@ -161,7 +161,7 @@ h1{font-size:54px;letter-spacing:6px;font-weight:900;background:linear-gradient(
   font-size:14px;text-shadow:0 1px 4px #000;z-index:6;text-align:center;pointer-events:none}
 
 /* menú de compra */
-#buymenu{position:absolute;inset:0;background:rgba(4,7,11,.78);display:flex;align-items:center;justify-content:center;z-index:30}
+#buymenu{position:absolute;inset:0;background:rgba(4,7,11,.78);display:flex;align-items:center;justify-content:center;z-index:30;pointer-events:auto;cursor:default}
 #buymenu .buy-inner{width:min(560px,92vw);background:#0d131b;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #buymenu .buy-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 #buymenu .buy-head h2{margin:0;font-size:20px;letter-spacing:2px}
@@ -169,7 +169,7 @@ h1{font-size:54px;letter-spacing:6px;font-weight:900;background:linear-gradient(
 #buyItems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .buyit{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#161f2b;color:#e7eef6;
   border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:11px 13px;font-size:14px;font-weight:700;
-  cursor:pointer;text-align:left;transition:background .12s,border-color .12s}
+  cursor:pointer;text-align:left;transition:background .12s,border-color .12s;pointer-events:auto}
 .buyit:hover{background:#1f2c3c;border-color:rgba(120,180,255,.5)}
 .buyit b{color:#58d68d;font-weight:800;font-size:13px}
 .buyit.no{opacity:.45;cursor:not-allowed}
@@ -261,7 +261,7 @@ h1{font-size:54px;letter-spacing:6px;font-weight:900;background:linear-gradient(
     <div class="menu-inner">
       <h1>MUELLE&nbsp;9</h1>
       <p class="tagline">Shooter 3D en primera persona · estilo CS</p>
-      <p style="margin:4px 0 2px"><span style="display:inline-block;background:#2fbf71;color:#04210f;font-weight:800;font-size:13px;letter-spacing:.5px;padding:3px 10px;border-radius:999px">VERSIÓN 1.4.1 · BOMBA + ECONOMÍA + SPRAY · balance CS (precios y daño)</span></p>
+      <p style="margin:4px 0 2px"><span style="display:inline-block;background:#2fbf71;color:#04210f;font-weight:800;font-size:13px;letter-spacing:.5px;padding:3px 10px;border-radius:999px">VERSIÓN 1.4.2 · BOMBA · arreglado el ratón en el menú de compra</span></p>
 
       <div class="section">
         <h2>Personaje</h2>
@@ -2648,7 +2648,7 @@ function csBotBuy(e){
   if(e.team===1 && m>=400){ e.defuseKit=true; m-=400; }
   e.money=m;
 }
-function csOpenBuy(){ if(!csCanBuy()) return; CS.buyOpen=true; const el=$('buymenu'); if(el) el.classList.remove('hidden'); csRenderBuy(); document.exitPointerLock&&document.exitPointerLock(); }
+function csOpenBuy(){ if(!csCanBuy()) return; CS.buyOpen=true; const el=$('buymenu'); if(el){ el.classList.remove('hidden'); el.onclick=(ev)=>{ if(ev.target===el) csCloseBuy(); }; } csRenderBuy(); document.exitPointerLock&&document.exitPointerLock(); }
 function csCloseBuy(){ CS.buyOpen=false; const el=$('buymenu'); if(el) el.classList.add('hidden'); if(G.running&&!G.paused&&!G.over){ const cv=renderer.domElement; cv.requestPointerLock&&cv.requestPointerLock(); } }
 function csToggleBuy(){ if(CS.buyOpen) csCloseBuy(); else csOpenBuy(); }
 function csRenderBuy(){
